@@ -68,34 +68,18 @@ AutoDev 是一个基于 OpenCode 的 AI 自动化软件开发流水线。输入�
 - 已安装 [OpenCode](https://opencode.ai)
 - 配置好模型（推荐 deepseek-v4-pro + deepseek-v4-flash）
 
-### 方法一：一键安装
+### 安装
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bugnonono/autodev/main/install.sh | bash
-```
-
-### 方法二：手动安装
-
-```bash
-# 1. 克隆仓库
 git clone https://github.com/bugnonono/autodev.git
 cd autodev
+bash install.sh
+```
 
-# 2. 安装 Skill
-cp -r skill/* ~/.config/opencode/skills/autodev/
+一条命令：
 
-# 3. 安装 Subagent 定义
-cp -r subagents/* ~/.config/opencode/agents/
-
-# 4. 安装 Slash Command
-cp -r command/* ~/.config/opencode/commands/
-
-# 5. 注册 Skill 路径
-# 在 ~/.config/opencode/opencode.json 中添加：
-# "skills": { "paths": ["~/.config/opencode/skills/autodev"] }
-
-# 6. 验证安装
-bash ~/.config/opencode/skills/autodev/scripts/validate.sh
+```bash
+git clone https://github.com/bugnonono/autodev.git /tmp/autodev && bash /tmp/autodev/install.sh && rm -rf /tmp/autodev
 ```
 
 ### OpenCode 配置修改
