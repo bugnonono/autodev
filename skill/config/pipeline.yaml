@@ -1,0 +1,56 @@
+# AutoDev 流程配置
+# 每个阶段定义：角色(agent)、模型(model)、输出(output)、门控(gate)
+# gate: auto=自动推进 | confirm=等待用户确认 | done=最终等待
+# retry: 失败重试配置（仅 test 阶段）
+pipeline:
+  - stage: clarify
+    desc: "明确需求"
+    agent: analyst
+    model: deepseek-v4-pro
+    output: .autodev/requirements.md
+    gate: auto
+
+  - stage: prototype
+    desc: "原型绘制"
+    agent: designer
+    model: deepseek-v4-pro
+    output: .autodev/prototype.html
+    gate: confirm
+
+  - stage: plan
+    desc: "实施方案"
+    agent: architect
+    model: deepseek-v4-pro
+    output: .autodev/plan.md
+    gate: auto
+
+  - stage: implement
+    desc: "开始执行"
+    agent: developer
+    model: deepseek-flash
+    output: src/
+    gate: auto
+
+  - stage: test
+    desc: "自动测试"
+    agent: tester
+    model: deepseek-flash
+    output: .autodev/test-report.md
+    gate: auto
+    retry:
+      max: 3
+      on_fail: fix
+
+  - stage: fix
+    desc: "修改再测试"
+    agent: qa-fixer
+    model: deepseek-flash
+    gate: auto
+    on_done: test
+
+  - stage: review
+    desc: "确认生成完毕"
+    agent: reviewer
+    model: deepseek-v4-pro
+    output: .autodev/review.md
+    gate: done
