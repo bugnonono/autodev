@@ -14,7 +14,7 @@ SKILL_DIR="${HOME}/.config/opencode/skills/autodev"
 AGENTS_DIR="${HOME}/.config/opencode/agents"
 COMMANDS_DIR="${HOME}/.config/opencode/commands"
 CONFIG_FILE="${HOME}/.config/opencode/opencode.json"
-REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo -e "${BLUE}==================================${NC}"
 echo -e "${BLUE}  AutoDev 安装脚本${NC}"
